@@ -1,0 +1,15 @@
+{
+  "sedes": [
+    { "nombre": "San Martín de Porres", "horarios": "Dom. 5:00 pm" },
+    { "nombre": "San Juan de Miraflores", "horarios": "Dom. 9:30 am y 11:30 am" }
+  ],
+  "envivo": {
+    "canal_id": "UCuJzcKdLEdfTrABDYm5E2ng",
+    "dia_semana": 0,
+    "hora": "17:30",
+    "zona": "America/Lima",
+    "duracion_min": 120,
+    "titulo": "Servicio dominical en vivo",
+    "descripcion": "Acompáñanos cada domingo desde donde estés."
+  }
+}

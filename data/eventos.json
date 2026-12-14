@@ -1,0 +1,16 @@
+{
+  "eventos": [
+    {
+      "id": "singular-2026-12",
+      "etiqueta": "Evento de fin de mes",
+      "titulo": "Singular — Reunión de jóvenes",
+      "fecha": "2026-12-26",
+      "hora": "18:30",
+      "lugar": "Sede San Juan de Miraflores",
+      "publico": "De estudiantes de secundaria a 30 años",
+      "descripcion": "Porque no hay nadie como tú, y eso es justo lo que queremos celebrar juntos. Una noche de alabanza a todo volumen, un mensaje que conecta con lo que de verdad estás viviendo, y la oportunidad de conocer a otros jóvenes que están en tu misma etapa. Ven como estés — lo único que necesitas son ganas de pasarla bien.",
+      "imagen": "images/evento-singular.jpg",
+      "visible": true
+    }
+  ]
+}

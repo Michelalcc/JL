@@ -1,0 +1,81 @@
+# Panel de edición (Decap CMS) — se abre en https://icjesusellibertador.com/admin
+backend:
+  name: github
+  repo: Michelalcc/JL
+  branch: main
+  base_url: https://api.netlify.com   # inicio de sesión con GitHub vía Netlify (ver README-EDITAR.md)
+
+locale: es
+media_folder: images
+public_folder: /images
+site_url: https://icjesusellibertador.com
+display_url: https://icjesusellibertador.com
+
+collections:
+  - name: contenido
+    label: Contenido del sitio
+    files:
+      - name: eventos
+        label: Eventos
+        file: data/eventos.json
+        fields:
+          - label: Eventos
+            name: eventos
+            widget: list
+            summary: "{{fields.fecha}} — {{fields.titulo}}"
+            fields:
+              - { label: Identificador (sin espacios, ej. singular-2027-01), name: id, widget: string }
+              - { label: Etiqueta (ej. Evento de fin de mes), name: etiqueta, widget: string, required: false }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Fecha, name: fecha, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+              - { label: Hora (24 h, ej. 18:30), name: hora, widget: string, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', "Usa el formato 24 h, por ejemplo 18:30"] }
+              - { label: Lugar, name: lugar, widget: string }
+              - { label: Público, name: publico, widget: string, required: false }
+              - { label: Descripción, name: descripcion, widget: text }
+              - { label: Imagen (16:9, 1600x900), name: imagen, widget: image }
+              - { label: Mostrar en la página, name: visible, widget: boolean, default: true }
+      - name: grupos
+        label: Grupos pequeños
+        file: data/grupos.json
+        fields:
+          - label: Grupos
+            name: grupos
+            widget: list
+            summary: "{{fields.nombre}} — {{fields.horario}}"
+            fields:
+              - { label: Identificador, name: id, widget: string }
+              - { label: Nombre, name: nombre, widget: string }
+              - { label: Público, name: publico, widget: select, options: ["Mujeres", "Hombres", "Mixto"] }
+              - { label: Imagen (16:9, 1200x675), name: foto, widget: image }
+              - { label: Horario (ej. Viernes · 8:00 pm), name: horario, widget: string }
+              - { label: Lugar o modalidad (ej. Virtual), name: lugar, widget: string, required: false }
+              - { label: Sede, name: sede, widget: string, required: false }
+              - { label: Edades o público, name: audiencia, widget: string, required: false }
+              - { label: Líder, name: lider, widget: string, required: false }
+              - { label: WhatsApp (solo números con 51, ej. 51925812110), name: whatsapp, widget: string, required: false }
+              - { label: Descripción, name: descripcion, widget: text }
+              - { label: Estado, name: estado, widget: select, options: [{label: Abierto, value: abierto}, {label: Inscripciones cerradas, value: cerrado}], default: abierto }
+              - { label: Texto de contacto si no hay WhatsApp, name: nota, widget: string, required: false }
+              - { label: Mostrar en la página, name: visible, widget: boolean, default: true }
+      - name: sitio
+        label: Sedes y transmisión en vivo
+        file: data/sitio.json
+        fields:
+          - label: Sedes
+            name: sedes
+            widget: list
+            summary: "{{fields.nombre}}"
+            fields:
+              - { label: Nombre de la sede, name: nombre, widget: string }
+              - { label: Horarios (ej. Dom. 9:30 am y 11:30 am), name: horarios, widget: string }
+          - label: Transmisión en vivo
+            name: envivo
+            widget: object
+            fields:
+              - { label: ID del canal de YouTube, name: canal_id, widget: string }
+              - { label: Día de la semana (0 = domingo, 1 = lunes … 6 = sábado), name: dia_semana, widget: number, value_type: int, min: 0, max: 6 }
+              - { label: Hora de inicio (24 h, hora de Lima), name: hora, widget: string }
+              - { label: Zona horaria (no cambiar), name: zona, widget: string }
+              - { label: Duración aproximada en minutos, name: duracion_min, widget: number, value_type: int, min: 30, max: 360 }
+              - { label: Título, name: titulo, widget: string }
+              - { label: Descripción, name: descripcion, widget: string }

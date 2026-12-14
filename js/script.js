@@ -124,6 +124,37 @@ document.addEventListener('DOMContentLoaded', function(){
     openTriggers: contactoTriggers
   });
 
+  // formularios Netlify: envío sin salir de la página (con respaldo a /gracias si falla el script)
+  document.querySelectorAll('form[data-netlify="true"]').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      var label = btn ? btn.textContent : '';
+      if(btn){ btn.disabled = true; btn.textContent = 'Enviando…'; }
+      var body = new URLSearchParams(new FormData(form)).toString();
+      fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body })
+        .then(function(r){
+          if(!r.ok){ throw new Error('status ' + r.status); }
+          var ok = document.createElement('div');
+          ok.className = 'form-ok';
+          ok.setAttribute('role', 'status');
+          ok.innerHTML = '<strong>¡Gracias!</strong> Recibimos tu mensaje. Te responderemos pronto.';
+          form.replaceWith(ok);
+        })
+        .catch(function(){
+          if(btn){ btn.disabled = false; btn.textContent = label; }
+          var err = form.querySelector('.form-err');
+          if(!err){
+            err = document.createElement('p');
+            err.className = 'form-err';
+            err.setAttribute('role', 'alert');
+            form.appendChild(err);
+          }
+          err.textContent = 'No pudimos enviar el formulario. Inténtalo de nuevo en un momento o escríbenos por Instagram o Facebook.';
+        });
+    });
+  });
+
   // scroll-reveal animations
   if('IntersectionObserver' in window){
     var revealEls = document.querySelectorAll('[data-reveal]');

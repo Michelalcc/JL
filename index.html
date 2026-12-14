@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/motion.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,6 +85,7 @@
       <a href="eventos.html">Eventos</a>
       <a href="voluntariado.html">Servir</a>
       <a href="oracion.html">Oración</a>
+      <a href="en-vivo.html">En vivo</a>
       <a class="nav-cta" href="grupos.html#sedes">Visítanos</a>
     </ul>
   </div>
@@ -106,6 +108,14 @@
     </div>
   </div>
   <div class="scroll-cue"><span>Desliza</span><span class="line"></span></div>
+</section>
+
+<section class="proximo-evento" id="proximo-evento" hidden>
+  <div class="wrap proximo-inner">
+    <span class="pe-etiqueta">Próximo evento</span>
+    <div class="pe-texto"><strong data-pe-titulo></strong><span data-pe-detalle></span></div>
+    <a class="btn" href="eventos.html">Ver detalles</a>
+  </div>
 </section>
 
 <section class="nosotros" data-reveal>
@@ -133,7 +143,7 @@
   <div class="wrap stats-grid">
     <div class="stat"><b>2002</b><span>Año de fundación</span></div>
     <div class="stat"><b>2</b><span>Sedes en Lima</span></div>
-    <div class="stat"><b>10+</b><span>Grupos pequeños activos</span></div>
+    <div class="stat"><b data-stat="grupos">10+</b><span>Grupos pequeños activos</span></div>
     <div class="stat"><b>1</b><span>Misma casa, dos direcciones</span></div>
   </div>
 </section>
@@ -238,7 +248,7 @@
     <h2 id="contactoModalTitle">Conócenos, escríbenos</h2>
     <p class="intro">Cuéntanos qué necesitas —una pregunta, una visita, lo que sea— y te respondemos a la brevedad.</p>
 
-    <form name="contacto" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" class="oracion-form">
+    <form name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field" class="oracion-form">
       <input type="hidden" name="form-name" value="contacto" />
       <p class="hp-field"><label>No llenar: <input name="bot-field" /></label></p>
       <div class="field-row">
@@ -286,13 +296,14 @@
           <li><a href="adn.html">Nuestro ADN</a></li>
           <li><a href="grupos.html">Grupos pequeños</a></li>
           <li><a href="eventos.html">Eventos</a></li>
+          <li><a href="en-vivo.html">En vivo</a></li>
           <li><a href="voluntariado.html">Voluntariado</a></li>
           <li><a href="oracion.html">Petición de oración</a></li>
         </ul>
       </div>
       <div>
         <h4>Sedes</h4>
-        <ul class="footer-links">
+        <ul class="footer-links" data-sedes>
           <li>San Martín de Porres — Dom. 5:00 pm</li>
           <li>San Juan de Miraflores — Dom. 9:30 am y 11:30 am</li>
         </ul>
@@ -306,5 +317,7 @@
 </footer>
 
 <script src="js/script.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/dinamico.js"></script>
 </body>
 </html>

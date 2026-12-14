@@ -1,0 +1,94 @@
+/* ===== Capa de movimiento e interacción (se carga después de styles.css) ===== */
+
+/* Barra de progreso de lectura */
+.sp{position:fixed;left:0;top:0;height:3px;width:100%;z-index:1200;pointer-events:none;
+  background:linear-gradient(90deg,var(--azure),var(--azure-light));transform:scaleX(0);transform-origin:0 50%}
+
+/* Entrada de página y salida suave */
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+body{animation:pagein .5s ease both}
+body.leaving{opacity:0;transition:opacity .22s ease}
+
+/* Navegación que se oculta al bajar (solo móvil) */
+.site-nav{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s ease,box-shadow .3s ease}
+.site-nav.hide{transform:translateY(-110%)}
+.nav-links a:not(.nav-cta){position:relative}
+.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--azure);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nav-links a:not(.nav-cta):hover::after,.nav-links a.current::after{transform:scaleX(1)}
+
+/* Portada: título palabra por palabra */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block;transform:translateY(112%);animation:wup .95s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay:calc(.2s + var(--i,0) * .075s)}
+@keyframes wup{to{transform:none}}
+.js-motion .hero .eyebrow,.js-motion .page-header .eyebrow{animation:fup .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:.05s}
+.js-motion .hero .lead,.js-motion .page-header .lead{animation:fup 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:1s}
+.js-motion .hero .hero-verse{animation:fup 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:1.25s}
+.js-motion .hero .btn-row{animation:fup 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:1.5s}
+.js-motion .page-header .breadcrumb{animation:fup .8s ease both}
+@keyframes fup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.js-motion .hero .scroll-cue{animation:fup 1s ease both;animation-delay:2s}
+
+/* Puntos de luz */
+.luz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen}
+.hero-glow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,40%),rgba(63,160,255,.20),transparent 70%)}
+.hero:hover .hero-glow{opacity:1}
+.hero .media-bg{will-change:transform}
+
+/* Fotos que se descubren */
+.img-pre{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1)}
+.img-pre img{transform:scale(1.18);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.img-pre.in{clip-path:inset(0 0 0 0)}
+.img-pre.in img{transform:scale(1)}
+
+/* Tarjetas */
+.tilt{transition:box-shadow .35s ease;will-change:transform}
+.tilt:hover{box-shadow:0 26px 50px -24px rgba(6,26,52,.45)}
+.btn{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .3s ease,background .25s ease,color .25s ease}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s ease}
+.btn:hover::after{left:130%}
+.btn:active{transform:scale(.97)}
+.chip{transition:background .25s ease,color .25s ease,transform .2s ease,border-color .25s ease}
+.chip:active{transform:scale(.95)}
+.gp-card .plus{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.gp-card[open] .plus{transform:rotate(45deg)}
+.gp-card[open] .gp-body{animation:fup .45s ease both}
+
+/* Barra de acciones en el celular */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:1100;display:none;
+  justify-content:space-around;gap:6px;padding:8px;border-radius:18px;
+  background:rgba(6,26,52,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 16px 40px -12px rgba(2,11,26,.6);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dock.show{transform:none}
+.dock a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:12px;
+  color:#DCEAFF;font-size:11.5px;font-weight:600;transition:background .2s ease,transform .2s ease}
+.dock a:active{transform:scale(.94);background:rgba(255,255,255,.08)}
+.dock a.on{color:#fff;background:rgba(63,160,255,.22)}
+.dock svg{width:22px;height:22px}
+.dock .live-dot{position:relative}
+.dock .live-dot::after{content:"";position:absolute;top:-1px;right:-4px;width:8px;height:8px;border-radius:50%;background:#F04438;
+  animation:evpulse 1.6s ease-in-out infinite}
+@media(max-width:760px){
+  .dock{display:flex}
+  body{padding-bottom:84px}
+  body.nav-open .dock,body.modal-open .dock{transform:translateY(160%)}
+}
+
+/* Cinta de versículo */
+.cinta{background:var(--blue-950);color:var(--azure-light);padding:18px 0;overflow:hidden;white-space:nowrap;border-block:1px solid rgba(156,209,255,.12)}
+.cinta-pista{display:inline-flex;animation:cinta 48s linear infinite}
+.cinta:hover .cinta-pista{animation-play-state:paused}
+.cinta span{display:inline-block;padding:0 34px;font-size:15px;letter-spacing:.01em}
+.cinta b{color:#fff;font-weight:600}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion: reduce){
+  body{animation:none}
+  .w>span{transform:none;animation:none}
+  .img-pre,.img-pre img{clip-path:none;transform:none;transition:none}
+  .cinta-pista{animation:none}
+  .luz,.hero-glow,.sp{display:none}
+}
